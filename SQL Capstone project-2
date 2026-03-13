@@ -1,0 +1,83 @@
+CREATE TABLE IF NOT EXISTS resturant(
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    neighborhood VARCHAR(50),
+    cuisine VARCHAR(50),
+    price VARCHAR(5),
+    health_grade VARCHAR(5)
+)
+
+CREATE TABLE IF NOT EXISTS reviews(
+    id INT PRIMARY KEY,
+    resturant_id INT,
+    rating VARCHAR(50),
+    review_text VARCHAR(250),
+    FOREIGN KEY(resturant_id) REFERENCES resturant(id)
+)
+
+INSERT INTO resturant(id, name, neighborhood, cuisine, price, health_grade)
+VALUES
+(101, 'Golden Dragon', 'Chinatown', 'Chinese', '$$', 'A'),
+(102, 'Little Italy Pasta', 'Downtown', 'Italian', '$$$', 'B'),
+(103, 'Sushi Zen', 'Midtown', 'Japanese', '$$$', 'A'),
+(104, 'Candy Bar Deli', 'Uptown', 'American', '$$', 'C'),
+(105, 'Dragon Express', 'Downtown', 'Chinese', '$', NULL),
+(106, 'Roma Classic', 'Midtown', 'Italian', '$$$', 'A'),
+(107, 'Spicy Noodles', 'Chinatown', 'Chinese', '$$', 'B'),
+(108, 'Bella Cucina', 'Downtown', 'Italian', '$$$', NULL),
+(109, 'The Fancy Fork', 'Midtown', 'French', '$$$$', 'A'),
+(110, 'Quick Bites', 'Downtown', 'Fast Food', '$', 'B'),
+(111, 'Veggie Delight', 'Midtown', 'Vegetarian', '$$', 'A'),
+(112, 'Taco Fiesta', 'Downtown', 'Mexican', '$$', 'B'),
+(113, 'BBQ Nation', 'Uptown', 'BBQ', '$$$', 'A'),
+(114, 'Ocean Catch', 'Downtown', 'Seafood', '$$$', 'A'),
+(115, 'Curry House', 'Chinatown', 'Indian', '$$', 'B');
+
+INSERT INTO reviews(id, resturant_id, rating, review_text)
+VALUES
+
+(201, 101, 5, 'Great dumplings'),
+(202, 102, 4, 'Authentic pasta'),
+(203, 103, 5, 'Fresh sushi'),
+(204, 104, 3, 'Too sweet'),
+(205, 105, 4, 'Fast and cheap'),
+(206, 106, 5, 'Lovely ambience'),
+(207, 107, 4, 'Nice spicy dishes'),
+(208, 108, 2, 'Not very fresh'),
+(209, 109, 5, 'Excellent service'),
+(210, 110, 3, 'Average food'),
+(211, 111, 4, 'Healthy and tasty'),
+(212, 112, 5, 'Best tacos in town'),
+(213, 113, 4, 'Great ribs'),
+(214, 114, 5, 'Fresh seafood'),
+(215, 115, 3, 'Good but slow service');
+
+SELECT * FROM resturant
+SELECT * FROM reviews
+
+
+SELECT DISTINCT neighborhood FROM resturant
+
+SELECT DISTINCT cuisine FROM resturant
+
+SELECT DISTINCT name FROM resturant WHERE cuisine == 'Chinese' 
+
+SELECT r.name, rv.rating
+FROM resturant r
+JOIN reviews rv ON r.id = rv.resturant_id
+WHERE rv.rating >= 4;
+
+SELECT name FROM resturant
+WHERE neighborhood IN ('Chianatown', 'Downtown', 'Midtown')
+
+SELECT name FROM resturant
+WHERE health_grade IS NULL
+
+
+
+SELECT r.name, AVG(rv.rating) AS avg_rating
+FROM resturant r
+JOIN reviews rv ON r.id = rv.resturant_id
+GROUP BY r.name
+ORDER BY avg_rating DESC
+LIMIT 3;
